@@ -2,7 +2,7 @@
 
 > 目标：在 3 台云 ECS 上安装 Proxmox VE（PVE），主要运行 LXC；三节点组集群；通过 SDN(VXLAN) 实现跨节点同二层网段；用 keepalived 做“漂移网关/出口”；用 Ceph(RBD) 做 LXC RootFS 共享存储；最后用 PVE HA 实现容器自动漂移。
 
-本手册来自你在实操过程中的踩坑记录整理（包含：网络桥接翻车、SSH 连不上、PVE Web 不通、pvecm 参数差异、pveam/pve-enterprise 源 401、DNS 解析异常、SDN/VXLAN 后宿主机出网问题、keepalived unicast_src 绑定失败、CephFS vs RBD 内容类型差异、LXC rootfs 迁移到 RBD 的正确姿势、HA 状态 freeze/migrate 的理解）。
+本手册整理了在云上部署 PVE 三节点时的推荐做法与常见问题处理思路（覆盖：网络桥接中断、SSH 连不上、PVE Web 不通、pvecm 参数差异、pveam/pve-enterprise 源 401、DNS 解析异常、SDN/VXLAN 后宿主机出网问题、keepalived unicast_src 绑定失败、CephFS vs RBD 内容类型差异、LXC rootfs 迁移到 RBD 的正确姿势、HA 状态 freeze/migrate 的理解）。
 
 ## 推荐最终架构
 - 三台节点：`node1/02/03`

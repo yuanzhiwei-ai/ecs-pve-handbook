@@ -18,7 +18,7 @@ EOF
 sysctl --system
 ```
 
-## 6.3 nftables：最小可用 NAT
+## 6.3 nftables：基础 NAT
 `/etc/nftables.conf`：
 ```nft
 flush ruleset

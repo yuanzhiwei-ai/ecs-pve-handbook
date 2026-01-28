@@ -1,6 +1,6 @@
 # 02 安装 PVE（Debian 12 → Proxmox VE 8）
 
-> 本节按“云上最稳”的方式写：不换内核不乱改网络，先把 PVE 装起来并能登录 Web。
+> 本节按“云上推荐”的方式写：不换内核不乱改网络，先把 PVE 装起来并能登录 Web。
 
 ## 2.1 更新系统与基础包
 ```bash
@@ -56,7 +56,7 @@ systemctl status pveproxy
 ss -lntp | grep 8006
 ```
 
-## 2.4 设置 root 密码（非常关键）
+## 2.4 设置 root 密码（关键）
 如未设置“没设置 root 密码”导致 Web 登录与 SSH 行为异常。
 ```bash
 passwd root

@@ -1,4 +1,4 @@
-# 10 常见故障速查（按你踩坑优先级排序）
+# 10 常见故障速查（按你常见性与排查优先级排序）
 
 ## 10.1 Web(8006) 不通 / SSH(22) 行为异常
 ### 症状 A：`nc -vz <ip> 8006` 成功，但浏览器打不开
@@ -13,7 +13,7 @@ journalctl -u ssh --since "30 min ago" --no-pager | tail -n 200
 ```
 
 ## 10.2 apt / pveam 报 `Temporary failure resolving ...`
-这在你记录里出现非常多次。
+这是云上部署中常见的问题。
 排查顺序：
 1) 能否 ping 外网 IP：
 ```bash
