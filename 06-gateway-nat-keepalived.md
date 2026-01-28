@@ -2,7 +2,7 @@
 
 > 目标：让 `10.0.10.0/24` 的 CT 出网；并且网关 IP `10.0.10.1` 在三节点间漂移（容灾）。同时支持从公网访问某个 CT 端口（DNAT）。
 
-## 6.1 核心思路（你最终跑通的方式）
+## 6.1 核心思路
 - `vnet10` 是二层网；CT 默认网关指向 `10.0.10.1`
 - `10.0.10.1` 由 keepalived 在三节点漂移（谁是 MASTER 谁就持有该 IP）
 - MASTER 节点用 nftables 做：
@@ -18,7 +18,7 @@ EOF
 sysctl --system
 ```
 
-## 6.3 nftables：最小可用 NAT（你当时的配置）
+## 6.3 nftables：最小可用 NAT
 `/etc/nftables.conf`：
 ```nft
 flush ruleset
@@ -46,7 +46,7 @@ nft list ruleset
 ```
 
 ## 6.4 keepalived：漂移网关 IP
-你遇到过关键报错：
+常见报错示例：
 ```text
 bind unicast_src 10.0.10.2 failed 99 - Cannot assign requested address
 (VNET10_GW): entering FAULT state

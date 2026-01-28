@@ -6,7 +6,7 @@
 - 建议 OS：Debian 12 (bookworm)
 - 需要 root 权限（至少能 sudo）
 
-> 你之前遇到过：没设 root 密码导致 Web/SSH 过程混乱。建议明确 root 口令与 SSH 方式。
+> 常见情况：没设 root 密码导致 Web/SSH 过程混乱。建议明确 root 口令与 SSH 方式。
 
 ## 1.2 网络与访问前提
 - 每台机器至少有：

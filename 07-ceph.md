@@ -1,6 +1,6 @@
 # 07 Ceph：三节点 + 多盘（RBD & CephFS）
 
-> 目标：用 Ceph 做共享存储。你最终的状态：3 MON + 1 active MGR + 24 OSD，HEALTH_OK。
+> 目标：用 Ceph 做共享存储。示例状态：3 MON + 1 active MGR + 24 OSD，HEALTH_OK。
 
 ## 7.1 先说结论：LXC rootfs 推荐 RBD
 你踩到的坑：
@@ -21,7 +21,7 @@ ceph health detail | head -n 50
 你的示例输出显示 `HEALTH_OK`，OSD 全 up/in，属于正常。
 
 ## 7.3 副本数 size / min_size
-你问过：
+常见问题：：
 - pool size = 3
 - min_size = 2
 
@@ -69,7 +69,7 @@ cephfs: cephfs
 ```
 
 ## 7.6 CephFS 漂移/容灾如何验证
-你问过“怎么测 CephFS Storage 漂移”。思路：
+常见问题：“怎么测 CephFS Storage 漂移”。思路：
 - Ceph 本身是分布式，PVE 节点挂载的 cephfs 只要集群健康就都可用。
 - 验证点：
   1) 在三节点都能看到同一目录结构

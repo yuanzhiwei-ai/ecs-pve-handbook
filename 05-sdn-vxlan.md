@@ -16,7 +16,7 @@
 - VXLAN ID：建议固定一个（例如 `10010`）
 - Peers：填写三台节点的 **vmbr0 私网 IP**（如 `<NODE1_LAN_IP>/205/206`）
 
-> 你日志里出现过：
+> 常见现象：
 > `vxlan id 10010 ... dstport 4789 mtu 1450`
 > 云上常见 MTU 1500，VXLAN 需要扣头部，**容器侧 MTU 1450 很合理**。
 
@@ -31,13 +31,13 @@ ip -br a | egrep 'vnet10|vxlan|vmbr0|eth0'
 ip a
 ping <同网段另一台 CT>
 ```
-你当时验证 CT100(10.0.10.11) 与 CT101(10.0.10.12) 互 ping 成功。
+示例验证： CT100(10.0.10.11) 与 CT101(10.0.10.12) 互 ping 成功。
 
 ## 5.4 “创建 VM/CT 时桥接 vmbr0 还是 vmbr1？”
 - **如果你要让业务跑在 SDN 的二层网络里**：桥接到 **`vnet10`**（不是 vmbr0）。
 - `vmbr0` 通常是宿主对外/私网出口桥。
 
-## 5.5 宿主机出网突然异常（你遇到过）
+## 5.5 宿主机出网异常
 现象：配置 vnet10 后 `apt update` 报 DNS 解析失败、或某些域名解析异常。
 排查顺序：
 1) 确认默认路由仍在 vmbr0：
@@ -63,6 +63,6 @@ sysctl --system
 4) 检查 nftables/iptables 是否误改了 OUTPUT/FORWARD
 
 ## 5.6 关于 DHCP
-你问过“vnet10 可以用 DHCP 吗？”。
+常见问题：“vnet10 可以用 DHCP 吗？”。
 - PVE SDN 可配 DHCP（依赖 dnsmasq/SDN 控制器等），但云上+多节点建议先用静态 IP 把链路跑通。
 - 如果要 DHCP：建议后续单独一章规划（避免在安装期引入更多变量）。

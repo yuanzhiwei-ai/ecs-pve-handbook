@@ -23,13 +23,13 @@ deb [signed-by=/usr/share/keyrings/proxmox-release-bookworm.gpg] http://download
 EOF
 ```
 
-3) **禁用** enterprise 源（你遇到过 401 Unauthorized，导致 apt 直接失败）：
+3) **禁用** enterprise 源（无订阅会 401，可能导致 apt 失败）：
 ```bash
 sed -i 's/^deb/# deb/g' /etc/apt/sources.list.d/pve-enterprise.list 2>/dev/null || true
 sed -i 's/^deb/# deb/g' /etc/apt/sources.list.d/ceph.list 2>/dev/null || true
 ```
 
-> 你踩过的坑：
+> 常见坑：
 > - `apt update` 报 401 + “not signed”
 > - 手工加 no-subscription 后又报 `Signed-By` 冲突
 >
@@ -43,7 +43,7 @@ apt update
 ```
 
 ## 2.3 安装 PVE
-你当时问过这条命令是否正确：
+常见问题：这条命令是否正确：
 ```bash
 apt -y install proxmox-ve postfix open-iscsi
 ```
@@ -57,7 +57,7 @@ ss -lntp | grep 8006
 ```
 
 ## 2.4 设置 root 密码（非常关键）
-你之前因为“没设置 root 密码”导致 Web 登录与 SSH 行为异常。
+如未设置“没设置 root 密码”导致 Web 登录与 SSH 行为异常。
 ```bash
 passwd root
 ```

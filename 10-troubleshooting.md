@@ -32,7 +32,7 @@ ip r
 ```bash
 sysctl net.ipv4.conf.all.rp_filter
 ```
-如需放宽（你用过）：见 05-sdn-vxlan.md 的 sysctl。
+如需放宽：见 05-sdn-vxlan.md 的 sysctl。
 
 ## 10.3 enterprise 源 401 / apt “not signed”
 你遇到：

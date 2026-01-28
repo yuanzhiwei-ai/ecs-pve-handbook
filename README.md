@@ -4,7 +4,7 @@
 
 本手册来自你在实操过程中的踩坑记录整理（包含：网络桥接翻车、SSH 连不上、PVE Web 不通、pvecm 参数差异、pveam/pve-enterprise 源 401、DNS 解析异常、SDN/VXLAN 后宿主机出网问题、keepalived unicast_src 绑定失败、CephFS vs RBD 内容类型差异、LXC rootfs 迁移到 RBD 的正确姿势、HA 状态 freeze/migrate 的理解）。
 
-## 推荐最终架构（你最终跑通的那套）
+## 推荐最终架构
 - 三台节点：`node1/02/03`
 - 物理网卡：`eth0`（云上通常只有一个网卡）
 - 宿主对外桥：`vmbr0`（承载云内私网 IP，如 `<NODE1_LAN_IP>/24`）
